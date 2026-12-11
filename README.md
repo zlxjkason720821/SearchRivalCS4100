@@ -6,7 +6,7 @@ In my game *Heart of a Public Servant* (a career simulator of Chinese local offi
 
 ## Requirements
 
-Python 3 standard library only (developed on Python 3.14). No third-party packages, and no dependency on the game itself.
+Python 3 standard library only (developed on Python 3.14). `make_fig.py` writes an SVG; the PDF and PNG were exported from it with headless Microsoft Edge. No third-party packages, and no dependency on the game itself.
 
 ## How to run
 
@@ -15,6 +15,7 @@ python run.py          # deterministic experiments, about 42 s
 python run_stoch.py    # stochastic experiments, about 20 s
 python test_core.py    # 6 known-answer tests (pytest also works)
 python test_stoch.py   # 4 known-answer tests
+python make_fig.py     # rebuild fig_stoch.svg from out_stoch.txt
 ```
 
 `run.py` and `run_stoch.py` print their tables in English, in the same format as `out.txt` and `out_stoch.txt`. `out.txt` and `out_stoch.txt` are the saved outputs that every number in the report comes from; their labels are in English, and every number is unchanged. In the `[S3]` tables, "Expectimax" means Expectimax_d2.
@@ -31,6 +32,8 @@ python test_stoch.py   # 4 known-answer tests
 | `test_stoch.py` | 4 stochastic known-answer tests (e.g. P = 1 − 0.4³ for one needed visit in three tries) | 3 Simulator and Tests |
 | `run_stoch.py` | 1000 games per opponent per tier | 5 Experiments, 6 Analysis |
 | `out_stoch.txt` | Saved output of `run_stoch.py` | 5, 6 |
+| `make_fig.py` | Draws the success-rate bar chart from `out_stoch.txt` (writes `fig_stoch.svg`) | 5 Experiments |
+| `fig_stoch.pdf` / `.png` / `.svg` | Success rate by opponent and instance size; the PDF is for LaTeX | 5 Experiments |
 
 ## Random seeds
 
