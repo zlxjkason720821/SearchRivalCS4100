@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 364" width="640" height="364" font-family="Helvetica, Arial, sans-serif">
+<rect width="640" height="364" fill="#ffffff"/>
+<text x="48" y="22" font-size="15" font-weight="600" fill="#191919">Average nodes expanded, by algorithm and instance size (log scale)</text>
+<text x="48" y="40" font-size="11.5" fill="#666666">20 instances per size; capped at 15,000 expansions, so blind-search bars on M and L are lower bounds</text>
+<rect x="48" y="51" width="10" height="10" rx="2" fill="#257de0"/><text x="62" y="60" font-size="11.5" fill="#191919">BFS</text>
+<rect x="98.3" y="51" width="10" height="10" rx="2" fill="#f47230"/><text x="112.3" y="60" font-size="11.5" fill="#191919">UCS (= A* with h0)</text>
+<rect x="240.10000000000002" y="51" width="10" height="10" rx="2" fill="#00b894"/><text x="254.10000000000002" y="60" font-size="11.5" fill="#191919">A* h1</text>
+<rect x="302.6" y="51" width="10" height="10" rx="2" fill="#f2a600"/><text x="316.6" y="60" font-size="11.5" fill="#191919">A* h2</text>
+<rect x="365.1" y="51" width="10" height="10" rx="2" fill="#ee7fac"/><text x="379.1" y="60" font-size="11.5" fill="#191919">A* h3</text>
+<text x="48" y="356" font-size="10.5" fill="#666666">Bar labels: average nodes expanded. A* h2 overestimates (not admissible); its low count comes with non-optimal plans.</text>
+<line x1="48" x2="628" y1="316.0" y2="316.0" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="320.0" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="48" x2="628" y1="266.4" y2="266.4" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="270.4" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="48" x2="628" y1="216.8" y2="216.8" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="220.8" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="48" x2="628" y1="167.2" y2="167.2" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="171.2" font-size="11" fill="#666666" text-anchor="end">1K</text>
+<line x1="48" x2="628" y1="117.7" y2="117.7" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="121.7" font-size="11" fill="#666666" text-anchor="end">10K</text>
+<line x1="48" x2="628" y1="108.9" y2="108.9" stroke="#666666" stroke-width="1.5"/><text x="54" y="103.9" font-size="10.5" fill="#666666">expansion limit 15,000</text>
+<path d="M76.7,316.0 V169.8 Q76.7,165.8 80.7,165.8 H92.7 Q96.7,165.8 96.7,169.8 V316.0 Z" fill="#257de0"><title>bfs, tier S: 1.1K</title></path>
+<text x="86.7" y="161.8" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">1.1K</text>
+<path d="M105.7,316.0 V154.6 Q105.7,150.6 109.7,150.6 H121.7 Q125.7,150.6 125.7,154.6 V316.0 Z" fill="#f47230"><title>ucs, tier S: 2.2K</title></path>
+<text x="115.7" y="146.6" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">2.2K</text>
+<path d="M134.7,316.0 V192.6 Q134.7,188.6 138.7,188.6 H150.7 Q154.7,188.6 154.7,192.6 V316.0 Z" fill="#00b894"><title>A*h1, tier S: 371</title></path>
+<text x="144.7" y="184.6" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">371</text>
+<path d="M163.7,316.0 V281.4 Q163.7,277.4 167.7,277.4 H179.7 Q183.7,277.4 183.7,281.4 V316.0 Z" fill="#f2a600"><title>A*h2, tier S: 6</title></path>
+<text x="173.7" y="273.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">6</text>
+<path d="M192.7,316.0 V272.7 Q192.7,268.7 196.7,268.7 H208.7 Q212.7,268.7 212.7,272.7 V316.0 Z" fill="#ee7fac"><title>A*h3, tier S: 9</title></path>
+<text x="202.7" y="264.7" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">9</text>
+<text x="144.7" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Small: 5 beans × 3 quarters</text>
+<path d="M270.0,316.0 V127.4 Q270.0,123.4 274.0,123.4 H286.0 Q290.0,123.4 290.0,127.4 V316.0 Z" fill="#257de0"><title>bfs, tier M: 7.7K</title></path>
+<text x="280.0" y="119.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">7.7K</text>
+<path d="M299.0,316.0 V121.4 Q299.0,117.4 303.0,117.4 H315.0 Q319.0,117.4 319.0,121.4 V316.0 Z" fill="#f47230"><title>ucs, tier M: 10.1K</title></path>
+<text x="309.0" y="113.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">10.1K</text>
+<path d="M328.0,316.0 V132.2 Q328.0,128.2 332.0,128.2 H344.0 Q348.0,128.2 348.0,132.2 V316.0 Z" fill="#00b894"><title>A*h1, tier M: 6.1K</title></path>
+<text x="338.0" y="124.2" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">6.1K</text>
+<path d="M357.0,316.0 V270.4 Q357.0,266.4 361.0,266.4 H373.0 Q377.0,266.4 377.0,270.4 V316.0 Z" fill="#f2a600"><title>A*h2, tier M: 10</title></path>
+<text x="367.0" y="262.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">10</text>
+<path d="M386.0,316.0 V230.4 Q386.0,226.4 390.0,226.4 H402.0 Q406.0,226.4 406.0,230.4 V316.0 Z" fill="#ee7fac"><title>A*h3, tier M: 64</title></path>
+<text x="396.0" y="222.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">64</text>
+<text x="338.0" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Medium: 5 beans × 5 quarters</text>
+<path d="M463.3,316.0 V117.6 Q463.3,113.6 467.3,113.6 H479.3 Q483.3,113.6 483.3,117.6 V316.0 Z" fill="#257de0"><title>bfs, tier L: 12.1K</title></path>
+<text x="473.3" y="109.6" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">12.1K</text>
+<path d="M492.3,316.0 V116.4 Q492.3,112.4 496.3,112.4 H508.3 Q512.3,112.4 512.3,116.4 V316.0 Z" fill="#f47230"><title>ucs, tier L: 12.8K</title></path>
+<text x="502.3" y="108.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">12.8K</text>
+<path d="M521.3,316.0 V117.9 Q521.3,113.9 525.3,113.9 H537.3 Q541.3,113.9 541.3,117.9 V316.0 Z" fill="#00b894"><title>A*h1, tier L: 11.9K</title></path>
+<text x="531.3" y="109.9" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">11.9K</text>
+<path d="M550.3,316.0 V239.5 Q550.3,235.5 554.3,235.5 H566.3 Q570.3,235.5 570.3,239.5 V316.0 Z" fill="#f2a600"><title>A*h2, tier L: 42</title></path>
+<text x="560.3" y="231.5" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">42</text>
+<path d="M579.3,316.0 V181.5 Q579.3,177.5 583.3,177.5 H595.3 Q599.3,177.5 599.3,181.5 V316.0 Z" fill="#ee7fac"><title>A*h3, tier L: 620</title></path>
+<text x="589.3" y="173.5" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">620</text>
+<text x="531.3" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Large: 6 beans × 8 quarters</text>
+<line x1="48" x2="628" y1="316" y2="316" stroke="#999999" stroke-width="1"/>
+</svg>

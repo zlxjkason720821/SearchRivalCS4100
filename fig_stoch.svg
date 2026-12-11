@@ -6,52 +6,51 @@
 <rect x="116.6" y="51" width="10" height="10" rx="2" fill="#f47230"/><text x="130.6" y="60" font-size="11.5" fill="#191919">Greedy</text>
 <rect x="185.2" y="51" width="10" height="10" rx="2" fill="#00b894"/><text x="199.2" y="60" font-size="11.5" fill="#191919">Replanning A*</text>
 <rect x="296.5" y="51" width="10" height="10" rx="2" fill="#f2a600"/><text x="310.5" y="60" font-size="11.5" fill="#191919">Expectimax (depth 2)</text>
+<text x="48" y="356" font-size="10.5" fill="#666666">Bar labels: simulated success rate (%). Data: out_stoch.txt; Expectimax depths 1 and 3 are in the table.</text>
 <line x1="48" x2="628" y1="316.0" y2="316.0" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="320.0" font-size="11" fill="#666666" text-anchor="end">0%</text>
 <line x1="48" x2="628" y1="256.5" y2="256.5" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="260.5" font-size="11" fill="#666666" text-anchor="end">25%</text>
 <line x1="48" x2="628" y1="197.0" y2="197.0" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="201.0" font-size="11" fill="#666666" text-anchor="end">50%</text>
 <line x1="48" x2="628" y1="137.5" y2="137.5" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="141.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
 <line x1="48" x2="628" y1="78.0" y2="78.0" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="82.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
-<path d="M97.7,316.0 V304.3 Q97.7,300.3 101.7,300.3 H115.7 Q119.7,300.3 119.7,304.3 V316.0 Z" fill="#257de0"><title>Random, tier S: 6.6% ± 1.5%</title></path>
+<path d="M97.7,316.0 V304.3 Q97.7,300.3 101.7,300.3 H115.7 Q119.7,300.3 119.7,304.3 V316.0 Z" fill="#257de0"><title>Random, tier S: 7</title></path>
 <line x1="108.7" x2="108.7" y1="296.7" y2="303.9" stroke="#191919" stroke-width="1"/>
-<text x="108.7" y="292.7" font-size="10" fill="#191919" text-anchor="middle">7</text>
-<path d="M121.7,316.0 V144.6 Q121.7,140.6 125.7,140.6 H139.7 Q143.7,140.6 143.7,144.6 V316.0 Z" fill="#f47230"><title>Greedy, tier S: 73.7% ± 2.7%</title></path>
+<text x="108.7" y="292.7" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">7</text>
+<path d="M121.7,316.0 V144.6 Q121.7,140.6 125.7,140.6 H139.7 Q143.7,140.6 143.7,144.6 V316.0 Z" fill="#f47230"><title>Greedy, tier S: 74</title></path>
 <line x1="132.7" x2="132.7" y1="134.2" y2="147.0" stroke="#191919" stroke-width="1"/>
-<text x="132.7" y="130.2" font-size="10" fill="#191919" text-anchor="middle">74</text>
-<path d="M145.7,316.0 V115.8 Q145.7,111.8 149.7,111.8 H163.7 Q167.7,111.8 167.7,115.8 V316.0 Z" fill="#00b894"><title>Replanning A*, tier S: 85.8% ± 2.2%</title></path>
+<text x="132.7" y="130.2" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">74</text>
+<path d="M145.7,316.0 V115.8 Q145.7,111.8 149.7,111.8 H163.7 Q167.7,111.8 167.7,115.8 V316.0 Z" fill="#00b894"><title>Replanning A*, tier S: 86</title></path>
 <line x1="156.7" x2="156.7" y1="106.6" y2="117.0" stroke="#191919" stroke-width="1"/>
-<text x="156.7" y="102.6" font-size="10" fill="#191919" text-anchor="middle">86</text>
-<path d="M169.7,316.0 V102.5 Q169.7,98.5 173.7,98.5 H187.7 Q191.7,98.5 191.7,102.5 V316.0 Z" fill="#f2a600"><title>Expectimax_d2, tier S: 91.4% ± 1.7%</title></path>
+<text x="156.7" y="102.6" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">86</text>
+<path d="M169.7,316.0 V102.5 Q169.7,98.5 173.7,98.5 H187.7 Q191.7,98.5 191.7,102.5 V316.0 Z" fill="#f2a600"><title>Expectimax_d2, tier S: 91</title></path>
 <line x1="180.7" x2="180.7" y1="94.4" y2="102.5" stroke="#191919" stroke-width="1"/>
-<text x="180.7" y="90.4" font-size="10" fill="#191919" text-anchor="middle">91</text>
+<text x="180.7" y="90.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">91</text>
 <text x="144.7" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Small: 5 beans × 3 quarters</text>
-<line x1="54.0" x2="91.7" y1="100.6" y2="100.6" stroke="#666666" stroke-width="1.5"/>
-<text x="54.0" y="82.6" font-size="10.5" fill="#666666">exact</text><text x="54.0" y="94.6" font-size="10.5" fill="#666666">optimum 90.5%</text>
-<path d="M291.0,316.0 V308.8 Q291.0,304.8 295.0,304.8 H309.0 Q313.0,304.8 313.0,308.8 V316.0 Z" fill="#257de0"><title>Random, tier M: 4.7% ± 1.3%</title></path>
+<path d="M291.0,316.0 V308.8 Q291.0,304.8 295.0,304.8 H309.0 Q313.0,304.8 313.0,308.8 V316.0 Z" fill="#257de0"><title>Random, tier M: 5</title></path>
 <line x1="302.0" x2="302.0" y1="301.7" y2="307.9" stroke="#191919" stroke-width="1"/>
-<text x="302.0" y="297.7" font-size="10" fill="#191919" text-anchor="middle">5</text>
-<path d="M315.0,316.0 V178.6 Q315.0,174.6 319.0,174.6 H333.0 Q337.0,174.6 337.0,178.6 V316.0 Z" fill="#f47230"><title>Greedy, tier M: 59.4% ± 3.0%</title></path>
+<text x="302.0" y="297.7" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">5</text>
+<path d="M315.0,316.0 V178.6 Q315.0,174.6 319.0,174.6 H333.0 Q337.0,174.6 337.0,178.6 V316.0 Z" fill="#f47230"><title>Greedy, tier M: 59</title></path>
 <line x1="326.0" x2="326.0" y1="167.5" y2="181.8" stroke="#191919" stroke-width="1"/>
-<text x="326.0" y="163.5" font-size="10" fill="#191919" text-anchor="middle">59</text>
-<path d="M339.0,316.0 V123.2 Q339.0,119.2 343.0,119.2 H357.0 Q361.0,119.2 361.0,123.2 V316.0 Z" fill="#00b894"><title>Replanning A*, tier M: 82.7% ± 2.3%</title></path>
+<text x="326.0" y="163.5" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">59</text>
+<path d="M339.0,316.0 V123.2 Q339.0,119.2 343.0,119.2 H357.0 Q361.0,119.2 361.0,123.2 V316.0 Z" fill="#00b894"><title>Replanning A*, tier M: 83</title></path>
 <line x1="350.0" x2="350.0" y1="113.7" y2="124.6" stroke="#191919" stroke-width="1"/>
-<text x="350.0" y="109.7" font-size="10" fill="#191919" text-anchor="middle">83</text>
-<path d="M363.0,316.0 V122.0 Q363.0,118.0 367.0,118.0 H381.0 Q385.0,118.0 385.0,122.0 V316.0 Z" fill="#f2a600"><title>Expectimax_d2, tier M: 83.2% ± 2.3%</title></path>
+<text x="350.0" y="109.7" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">83</text>
+<path d="M363.0,316.0 V122.0 Q363.0,118.0 367.0,118.0 H381.0 Q385.0,118.0 385.0,122.0 V316.0 Z" fill="#f2a600"><title>Expectimax_d2, tier M: 83</title></path>
 <line x1="374.0" x2="374.0" y1="112.5" y2="123.5" stroke="#191919" stroke-width="1"/>
-<text x="374.0" y="108.5" font-size="10" fill="#191919" text-anchor="middle">83</text>
+<text x="374.0" y="108.5" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">83</text>
 <text x="338.0" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Medium: 5 beans × 5 quarters</text>
-<path d="M484.3,316.0 V291.0 Q484.3,287.0 488.3,287.0 H502.3 Q506.3,287.0 506.3,291.0 V316.0 Z" fill="#257de0"><title>Random, tier L: 12.2% ± 2.0%</title></path>
+<path d="M484.3,316.0 V291.0 Q484.3,287.0 488.3,287.0 H502.3 Q506.3,287.0 506.3,291.0 V316.0 Z" fill="#257de0"><title>Random, tier L: 12</title></path>
 <line x1="495.3" x2="495.3" y1="282.2" y2="291.7" stroke="#191919" stroke-width="1"/>
-<text x="495.3" y="278.2" font-size="10" fill="#191919" text-anchor="middle">12</text>
-<path d="M508.3,316.0 V122.2 Q508.3,118.2 512.3,118.2 H526.3 Q530.3,118.2 530.3,122.2 V316.0 Z" fill="#f47230"><title>Greedy, tier L: 83.1% ± 2.3%</title></path>
+<text x="495.3" y="278.2" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">12</text>
+<path d="M508.3,316.0 V122.2 Q508.3,118.2 512.3,118.2 H526.3 Q530.3,118.2 530.3,122.2 V316.0 Z" fill="#f47230"><title>Greedy, tier L: 83</title></path>
 <line x1="519.3" x2="519.3" y1="112.7" y2="123.7" stroke="#191919" stroke-width="1"/>
-<text x="519.3" y="108.7" font-size="10" fill="#191919" text-anchor="middle">83</text>
-<path d="M532.3,316.0 V91.3 Q532.3,87.3 536.3,87.3 H550.3 Q554.3,87.3 554.3,91.3 V316.0 Z" fill="#00b894"><title>Replanning A*, tier L: 96.1% ± 1.2%</title></path>
+<text x="519.3" y="108.7" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">83</text>
+<path d="M532.3,316.0 V91.3 Q532.3,87.3 536.3,87.3 H550.3 Q554.3,87.3 554.3,91.3 V316.0 Z" fill="#00b894"><title>Replanning A*, tier L: 96</title></path>
 <line x1="543.3" x2="543.3" y1="84.4" y2="90.1" stroke="#191919" stroke-width="1"/>
-<text x="543.3" y="80.4" font-size="10" fill="#191919" text-anchor="middle">96</text>
-<path d="M556.3,316.0 V88.7 Q556.3,84.7 560.3,84.7 H574.3 Q578.3,84.7 578.3,88.7 V316.0 Z" fill="#f2a600"><title>Expectimax_d2, tier L: 97.2% ± 1.0%</title></path>
+<text x="543.3" y="80.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">96</text>
+<path d="M556.3,316.0 V88.7 Q556.3,84.7 560.3,84.7 H574.3 Q578.3,84.7 578.3,88.7 V316.0 Z" fill="#f2a600"><title>Expectimax_d2, tier L: 97</title></path>
 <line x1="567.3" x2="567.3" y1="82.3" y2="87.0" stroke="#191919" stroke-width="1"/>
-<text x="567.3" y="78.3" font-size="10" fill="#191919" text-anchor="middle">97</text>
+<text x="567.3" y="78.3" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">97</text>
 <text x="531.3" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Large: 6 beans × 8 quarters</text>
-<line x1="48" x2="628" y1="316.0" y2="316.0" stroke="#999999" stroke-width="1"/>
-<text x="48" y="356" font-size="10.5" fill="#666666">Bar labels: simulated success rate (%). Data: out_stoch.txt; Expectimax depths 1 and 3 are in the table.</text>
+<line x1="48" x2="628" y1="316" y2="316" stroke="#999999" stroke-width="1"/>
+<line x1="54.0" x2="91.7" y1="100.6" y2="100.6" stroke="#666666" stroke-width="1.5"/><text x="54.0" y="82.6" font-size="10.5" fill="#666666">exact</text><text x="54.0" y="94.6" font-size="10.5" fill="#666666">optimum 90.5%</text>
 </svg>
