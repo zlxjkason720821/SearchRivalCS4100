@@ -1,0 +1,77 @@
+
+[1] Known-answer tests
+Test             Result
+-----------------------
+test_one_visit   pass
+test_two_lines   pass
+test_window      pass
+test_deadline    pass
+test_impossible  pass
+test_shared      pass
+
+[2] Heuristic check: 20 small-tier instances, 243666 reachable states in total (10252~18876 per instance), h* computed exactly by reverse Dijkstra
+h   admissible  overestimated / goal-reachable states  max overestimate  consistent  violating edges / edges  max violation
+---------------------------------------------------------------------------------------------------------------------------
+h0  yes         0/56198                                0                 yes         0/305732                 0
+h1  yes         0/56198                                0                 yes         0/305732                 0
+h2  no          18666/56198                            4                 no          21428/305732             3
+h3  yes         0/56198                                0                 yes         0/305732                 0
+
+[3] Tier S: 5 beans × 3 quarters, 20 instances, expansion limit 15000
+Algorithm  Solved  Proved unsolvable  Hit limit  Avg cost  Optimal rate  Avg expanded  Avg ms
+---------------------------------------------------------------------------------------------
+bfs        20/20   0                  0          5.55      100%          1069          9.7
+ucs        20/20   0                  0          5.55      100%          2162          19.8
+A*h0       20/20   0                  0          5.55      100%          2162          20.3
+A*h1       20/20   0                  0          5.55      100%          371           8.8
+A*h2       20/20   0                  0          5.65      90%           6             0.3
+A*h3       20/20   0                  0          5.55      100%          9             0.7
+
+[3] Tier M: 5 beans × 5 quarters, 20 instances, expansion limit 15000
+Algorithm  Solved  Proved unsolvable  Hit limit  Avg cost  Optimal rate  Avg expanded  Avg ms
+---------------------------------------------------------------------------------------------
+bfs        13/20   0                  7          7.54      100%          7653          86.2
+ucs        12/20   0                  8          7.42      100%          10124         122.3
+A*h0       12/20   0                  8          7.42      100%          10124         123.4
+A*h1       18/20   0                  2          8.61      100%          6138          127.9
+A*h2       20/20   0                  0          9.25      75%           10            0.5
+A*h3       20/20   0                  0          8.95      100%          64            4.3
+
+[3] Tier L: 6 beans × 8 quarters, 20 instances, expansion limit 15000
+Algorithm  Solved  Proved unsolvable  Hit limit  Avg cost  Optimal rate  Avg expanded  Avg ms
+---------------------------------------------------------------------------------------------
+bfs        6/20    0                  14         7.50      100%          12097         153.3
+ucs        4/20    0                  16         6.50      100%          12767         174.2
+A*h0       4/20    0                  16         6.50      100%          12767         172.3
+A*h1       7/20    0                  13         7.86      100%          11918         277.8
+A*h2       20/20   0                  0          11.10     70%           42            2.7
+A*h3       20/20   0                  0          10.65     100%          620           48.5
+
+[4] State abstraction, tier M (optimal rate measured against the true optimum from the raw search)
+Algorithm                     Solved  Proved unsolvable  Hit limit  Avg cost  Optimal rate  Avg expanded  Avg ms
+----------------------------------------------------------------------------------------------------------------
+bfs raw                       13/20   0                  7          7.54      100%          7653          88.7
+bfs capped (lossless)         19/20   0                  1          8.79      100%          3492          47.4
+bfs thresholds only (lossy)   6/20    14                 0          7.83      83%           265           5.3
+A*h3 raw                      20/20   0                  0          8.95      100%          64            4.4
+A*h3 capped (lossless)        20/20   0                  0          8.95      100%          45            2.6
+A*h3 thresholds only (lossy)  18/20   2                  0          10.06     28%           60            2.8
+
+[4] State abstraction, tier L (optimal rate measured against the true optimum from the raw search)
+Algorithm                     Solved  Proved unsolvable  Hit limit  Avg cost  Optimal rate  Avg expanded  Avg ms
+----------------------------------------------------------------------------------------------------------------
+bfs raw                       6/20    0                  14         7.50      100%          12097         154.6
+bfs capped (lossless)         15/20   0                  5          9.67      100%          8072          130.1
+bfs thresholds only (lossy)   7/20    13                 0          10.14     57%           547           12.3
+A*h3 raw                      20/20   0                  0          10.65     100%          620           48.0
+A*h3 capped (lossless)        20/20   0                  0          10.65     100%          337           25.7
+A*h3 thresholds only (lossy)  14/20   6                  0          11.36     43%           165           10.0
+
+[5] Time per section (seconds)
+Section                 Seconds
+-------------------------------
+Tests                   0.1
+Heuristic check         3.7
+Three-tier tables       27.1
+Abstraction comparison  10.6
+Total                   41.5

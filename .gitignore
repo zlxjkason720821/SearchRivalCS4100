@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+README_zh.md
+.idea/
