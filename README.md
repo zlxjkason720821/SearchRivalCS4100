@@ -1,12 +1,14 @@
-# SearchRivalCS4100: planning a rival official as a search problem
+# SearchRivalCS4100
 
-CS 4100, Fall 2026 — course project.
+This is my CS 4100 course project for Fall 2026, where I plan the moves of a rival official as a search problem.
 
-In my game *Heart of a Public Servant* (a career simulator of Chinese local officials), NPC rivals competing with the player for a promotion follow fixed rules and show no strategy. This project turns the rival's problem into a Pacman-style search problem: within a fixed number of quarters, the rival spends time slots on actions that raise relationships and skills, "eats" bonus conditions (beans) inside their time windows, and tries to reach a shortlist score of 40 before the deadline. It compares BFS, UCS and A\* with four heuristics, checks every heuristic for admissibility and consistency on all reachable states, tests a lossy and a lossless state abstraction, and adds a stochastic version (visits succeed with probability 0.6) solved with depth-limited Expectimax against greedy, random and replanning-A\* opponents.
+In my game "Heart of a Public Servant", a career simulator about local officials in China, the NPC rivals who compete with the player for a promotion only follow fixed rules, so the player does not really face a rival with a strategy. In this project I turn the problem the rival faces into a search problem that works a lot like Pacman eating dots. The rival has a fixed number of quarters, each quarter has 3 time slots, and every action uses one slot to raise a relationship or a skill. A bean is a bonus condition with a time window, and when the rival meets the condition inside that window it eats the bean and gains its points. The goal is to reach a shortlisting score of 40 before the last quarter ends, and the path cost is the number of slots used.
+
+I compare BFS, UCS and A\* with four heuristics, and I check every heuristic for admissibility and consistency on all reachable states of the small instances. I also test two state abstractions, one that is lossy and one that loses no information. After that I add a stochastic version where a visit only succeeds with probability 0.6, and I compare a depth limited Expectimax rival with a random rival, a greedy rival and a rival that replans with A\* before every step.
 
 ## Requirements
 
-Python 3 standard library only (developed on Python 3.14). `make_fig.py` writes SVGs; the PDFs and PNGs were exported from it with headless Microsoft Edge. No third-party packages, and no dependency on the game itself.
+Everything runs on the Python 3 standard library, and I developed it on Python 3.14. There are no third party packages, and the code does not depend on the game. `make_fig.py` writes the two figures as SVG files, and I exported the PDF and PNG versions from those files with headless Microsoft Edge.
 
 ## How to run
 
@@ -18,32 +20,30 @@ python test_stoch.py   # 4 known-answer tests
 python make_fig.py     # rebuild fig_det.svg and fig_stoch.svg from out.txt / out_stoch.txt
 ```
 
-`run.py` and `run_stoch.py` print their tables in English, in the same format as `out.txt` and `out_stoch.txt`. `out.txt` and `out_stoch.txt` are the saved outputs that every number in the report comes from; their labels are in English, and every number is unchanged. In the `[S3]` tables, "Expectimax" means Expectimax_d2.
+`run.py` and `run_stoch.py` print their tables in English, in the same format as `out.txt` and `out_stoch.txt`. Every number in the report comes from those two saved files. In the `[S3]` tables, "Expectimax" means the Expectimax rival with search depth 2.
 
 ## Files
 
 | File | Contents | Report section |
 |---|---|---|
-| `core.py` | Config dict `CFG`, simulator `P`, instance generator `gen`, BFS / UCS / A\*, heuristics h0–h3, abstractions, exact h\* and admissibility / consistency check | 2 Problem Formulation, 3 Simulator, 4 Methods |
-| `test_core.py` | 6 deterministic known-answer tests, incl. the shared-bean case showing h2 overestimates | 3 Simulator and Tests |
-| `run.py` | Heuristic check, 3-tier comparison, abstraction comparison | 5 Experiments, 6 Analysis |
-| `out.txt` | Saved output of `run.py` (node limit 15000) | 5, 6 |
-| `stoch.py` | Stochastic version: failed visits, random / greedy / replanning A\* / Expectimax agents, exact optimal value and exact policy evaluation | 4 Methods (stochastic) |
-| `test_stoch.py` | 4 stochastic known-answer tests (e.g. P = 1 − 0.4³ for one needed visit in three tries) | 3 Simulator and Tests |
-| `run_stoch.py` | 1000 games per opponent per tier | 5 Experiments, 6 Analysis |
+| `core.py` | Config dict `CFG`, simulator `P`, instance generator `gen`, BFS, UCS, A\*, heuristics h0–h3, both abstractions, exact h\* and the admissibility and consistency check | 2 Problem Formulation, 3 Simulator, 4 Methods |
+| `test_core.py` | 6 deterministic tests with known answers, including the shared bean case that shows h2 overestimates | 3 Simulator and Tests |
+| `run.py` | Heuristic check, comparison on the three sizes, abstraction comparison | 5 Experiments, 6 Analysis |
+| `out.txt` | Saved output of `run.py`, with the node limit at 15000 | 5, 6 |
+| `stoch.py` | Stochastic version with failed visits, the random, greedy, replanning A\* and Expectimax rivals, the exact optimal value and exact policy evaluation | 4 Methods |
+| `test_stoch.py` | 4 stochastic tests with known answers, for example P = 1 − 0.4³ for one needed visit in three tries | 3 Simulator and Tests |
+| `run_stoch.py` | 1000 games per rival per size | 5 Experiments, 6 Analysis |
 | `out_stoch.txt` | Saved output of `run_stoch.py` | 5, 6 |
-| `make_fig.py` | Draws both figures from the saved outputs (writes `fig_det.svg` and `fig_stoch.svg`) | 5 Experiments |
-| `fig_det.pdf` / `.png` / `.svg` | Average nodes expanded by algorithm and instance size, log scale (from `out.txt`) | 5 Experiments, 6 Analysis |
-| `fig_stoch.pdf` / `.png` / `.svg` | Success rate by opponent and instance size (from `out_stoch.txt`); the PDFs are for LaTeX | 5 Experiments, 6 Analysis |
+| `make_fig.py` | Draws both figures from the saved outputs and writes `fig_det.svg` and `fig_stoch.svg` | 5 Experiments |
+| `fig_det.pdf`, `.png`, `.svg` | Average nodes expanded by algorithm and instance size, on a log scale, from `out.txt` | 5 Experiments, 6 Analysis |
+| `fig_stoch.pdf`, `.png`, `.svg` | Success rate by rival and instance size, from `out_stoch.txt`. The PDF files are the ones used in LaTeX | 5 Experiments, 6 Analysis |
 
 ## Random seeds
 
-All runs are deterministic; rerunning reproduces every number in `out.txt` and `out_stoch.txt` except the timings.
+All runs are deterministic, so rerunning them reproduces every number in `out.txt` and `out_stoch.txt` except the timings. Instances come from `gen(tier, seed)` with `seed = 1000 * (ord(tier) - 60) + s` for `s` from 0 to 19, which means the small size uses seeds 23000 to 23019, the medium size uses 17000 to 17019 and the large size uses 16000 to 16019. The deterministic and stochastic experiments use the same 20 instances per size, while the heuristic check uses a separate set of 20 small instances from `gen('S', 1000 + s)`.
 
-- **Instances**: `gen(tier, seed)` with `seed = 1000 * (ord(tier) - 60) + s`, `s = 0..19`, i.e. tier S uses 23000–23019, M uses 17000–17019, L uses 16000–16019. The same 20 instances per tier are used in the deterministic and stochastic experiments.
-- **Heuristic check**: 20 separate small-tier instances, `gen('S', 1000 + s)`, `s = 0..19`.
-- **Stochastic games**: visit outcomes in game `g` on instance `i` are drawn from `random.Random(i * 10007 + g)`, the same stream for every opponent (common random numbers). Agents that need randomness (the random opponent, and greedy's fallback) use `random.Random(i)`.
+In the stochastic games, the visit outcomes in game `g` on instance `i` come from `random.Random(i * 10007 + g)`, and every rival gets the same stream, so a difference between two rivals in the same game cannot come from luckier draws. The random rival picks its moves with `random.Random(i)`, and the greedy rival uses the same generator when it has no bean left to chase.
 
 ## Relation to the game
 
-The game is an existing, separate project and is not included here. This repository models a simplified version of its competition-for-promotion rules: relationships, three skill lines, time slots per quarter and a shortlist threshold. The numbers in `CFG` (+10 per visit, +8 per skill action, 3 slots per quarter, threshold 40) are simplified for the course project and are not the game's real configuration values.
+The game is a separate project that existed before this course, and it is not in this repository. What I model here is a simplified version of its competition for promotion, with relationships, three skill lines, time slots and a score threshold. The numbers in `CFG`, which are +10 per visit, +8 per skill action, 3 slots per quarter and a threshold of 40, are my own simplification for this project and are not the values in the configuration of the game.
