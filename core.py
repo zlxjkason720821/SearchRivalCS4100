@@ -77,13 +77,13 @@ def gen(tier, seed, cfg=CFG):
     return P(bs, Q=Q, T=T, s0=s0, cfg=cfg)
 
 
-def live(p, x):
+def live(p, x, tk=0):
     q, r, st, m = x
     d = p.goal - p.sc[m]
     if d <= 0 or q > p.Q: return d, []
     L = []
     for i, (nd, v, lo, hi) in enumerate(p.bs):
-        if m >> i & 1 or q > hi: continue
+        if (m | tk) >> i & 1 or q > hi: continue
         dk = [0] * 6
         for k, n in nd: dk[k] = max(0, -(-(n - st[k]) // p.inc[k]))
         tc = max(0, lo - q)
@@ -103,8 +103,8 @@ def h1(p, x):
     return -(-d // G) if G else INF
 
 
-def _subs(p, x, f):
-    d, L = live(p, x)
+def _subs(p, x, f, tk=0):
+    d, L = live(p, x, tk)
     if d <= 0: return 0
     n = len(L)
     if sum(b[0] for b in L) < d: return INF

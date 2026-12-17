@@ -2,6 +2,8 @@ import math, re
 
 C5 = ('#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac')
 TN = dict(S='Small: 5 beans × 3 quarters', M='Medium: 5 beans × 5 quarters', L='Large: 6 beans × 8 quarters')
+AT = [('Greedy', 'Greedy'), ('Replanning A*', 'Replanning A*'), ('Expectimax, player model none', 'EM, no model'),
+      ('Expectimax, player model greedy', 'EM, greedy model'), ('Expectimax, player model worst', 'EM, worst case')]
 ST = [('Random', 'Random'), ('Greedy', 'Greedy'), ('Replanning A*', 'Replanning A*'), ('Expectimax_d2', 'Expectimax (depth 2)')]
 DT = [('bfs', 'BFS'), ('ucs', 'UCS (= A* with h0)'), ('A*h1', 'A* h1'), ('A*h2', 'A* h2'), ('A*h3', 'A* h3')]
 
@@ -49,9 +51,10 @@ def frame(W, H, L, R, title, sub, ser, foot):
     return o
 
 
-def bars(o, W, H, L, R, T, B, ser, D, y, lab, err=False, bw=22, gap=2):
-    pw = W - L - R; gw = pw / 3; X0 = {}
-    for gi, t in enumerate('SML'):
+def bars(o, W, H, L, R, T, B, ser, D, y, lab, err=False, bw=22, gap=2, groups=None):
+    groups = groups or [(t, TN[t]) for t in 'SML']
+    pw = W - L - R; gw = pw / len(groups); X0 = {}
+    for gi, (t, gl) in enumerate(groups):
         cx = L + gw * (gi + .5); x0 = cx - (len(ser) * bw + (len(ser) - 1) * gap) / 2; X0[t] = x0
         for si, ((k, _), col) in enumerate(zip(ser, C5)):
             v = D[t, k][0]; x = x0 + si * (bw + gap); yt = y(v); yb = H - B; r = min(4, (yb - yt) / 2)
@@ -62,7 +65,7 @@ def bars(o, W, H, L, R, T, B, ser, D, y, lab, err=False, bw=22, gap=2):
                 e = D[t, k][1]; top = y(min(100, v + e))
                 o.append(f'<line x1="{xm:.1f}" x2="{xm:.1f}" y1="{top:.1f}" y2="{y(max(0, v - e)):.1f}" stroke="#191919" stroke-width="1"/>')
             o.append(f'<text x="{xm:.1f}" y="{top - 4:.1f}" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">{lab(v)}</text>')
-        o.append(f'<text x="{cx:.1f}" y="{H - B + 18}" font-size="11.5" fill="#191919" text-anchor="middle">{TN[t]}</text>')
+        o.append(f'<text x="{cx:.1f}" y="{H - B + 18}" font-size="11.5" fill="#191919" text-anchor="middle">{gl}</text>')
     o.append(f'<line x1="{L}" x2="{W - R}" y1="{H - B}" y2="{H - B}" stroke="#999999" stroke-width="1"/>')
     return X0
 
@@ -106,6 +109,31 @@ def fig_det():
     return o + ['</svg>']
 
 
+def load_adv():
+    D, t = {}, None
+    for l in open('out_adv.txt', encoding='utf-8'):
+        m = re.match(r'\[A2\] Tier (\w) .*player = ([^,]+),', l)
+        if m: t = m.group(1) + m.group(2); continue
+        if l.startswith('['): t = None; continue
+        c = re.split(r' {2,}', l.strip())
+        if t and c[0] in {k for k, _ in AT}: D[t, c[0]] = (float(c[1][:-1]), float(c[2][1:-1]))
+    return D
+
+
+def fig_adv():
+    D = load_adv()
+    W, H, L, R, T, B = 640, 364, 48, 12, 78, 48
+    y = lambda v: T + (H - T - B) * (1 - v / 100)
+    gs = [('SGreedy', 'Small, vs greedy player'), ('SReplanning A*', 'Small, vs A* player'),
+          ('MGreedy', 'Medium, vs greedy player'), ('MReplanning A*', 'Medium, vs A* player')]
+    o = frame(W, H, L, R, 'Rival win rate in the race against a player, by rival and setting',
+              'Visits succeed with probability 0.6; 400 games per bar; first move alternates; whiskers = 95% CI', AT,
+              'EM = Expectimax over one round, with the player modelled as absent, greedy, or worst case. Data: out_adv.txt.')
+    grid(o, W, L, R, [(v, f'{v}%') for v in range(0, 101, 25)], y)
+    bars(o, W, H, L, R, T, B, AT, D, y, lambda v: f'{v:.0f}', err=True, bw=20, gap=2, groups=gs)
+    return o + ['</svg>']
+
+
 if __name__ == '__main__':
-    for fn, f in (('fig_stoch.svg', fig_stoch), ('fig_det.svg', fig_det)):
+    for fn, f in (('fig_stoch.svg', fig_stoch), ('fig_det.svg', fig_det), ('fig_adv.svg', fig_adv)):
         open(fn, 'w', encoding='utf-8').write('\n'.join(f())); print(fn)

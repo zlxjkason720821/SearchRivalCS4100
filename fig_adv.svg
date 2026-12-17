@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 364" width="640" height="364" font-family="Helvetica, Arial, sans-serif">
+<rect width="640" height="364" fill="#ffffff"/>
+<text x="48" y="22" font-size="15" font-weight="600" fill="#191919">Rival win rate in the race against a player, by rival and setting</text>
+<text x="48" y="40" font-size="11.5" fill="#666666">Visits succeed with probability 0.6; 400 games per bar; first move alternates; whiskers = 95% CI</text>
+<rect x="48" y="51" width="10" height="10" rx="2" fill="#257de0"/><text x="62" y="60" font-size="11.5" fill="#191919">Greedy</text>
+<rect x="116.6" y="51" width="10" height="10" rx="2" fill="#f47230"/><text x="130.6" y="60" font-size="11.5" fill="#191919">Replanning A*</text>
+<rect x="227.89999999999998" y="51" width="10" height="10" rx="2" fill="#00b894"/><text x="241.89999999999998" y="60" font-size="11.5" fill="#191919">EM, no model</text>
+<rect x="333.09999999999997" y="51" width="10" height="10" rx="2" fill="#f2a600"/><text x="347.09999999999997" y="60" font-size="11.5" fill="#191919">EM, greedy model</text>
+<rect x="462.69999999999993" y="51" width="10" height="10" rx="2" fill="#ee7fac"/><text x="476.69999999999993" y="60" font-size="11.5" fill="#191919">EM, worst case</text>
+<text x="48" y="356" font-size="10.5" fill="#666666">EM = Expectimax over one round, with the player modelled as absent, greedy, or worst case. Data: out_adv.txt.</text>
+<line x1="48" x2="628" y1="316.0" y2="316.0" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="320.0" font-size="11" fill="#666666" text-anchor="end">0%</text>
+<line x1="48" x2="628" y1="256.5" y2="256.5" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="260.5" font-size="11" fill="#666666" text-anchor="end">25%</text>
+<line x1="48" x2="628" y1="197.0" y2="197.0" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="201.0" font-size="11" fill="#666666" text-anchor="end">50%</text>
+<line x1="48" x2="628" y1="137.5" y2="137.5" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="141.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
+<line x1="48" x2="628" y1="78.0" y2="78.0" stroke="#e5e5e5" stroke-width="1"/><text x="42" y="82.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
+<path d="M66.5,316.0 V255.0 Q66.5,251.0 70.5,251.0 H82.5 Q86.5,251.0 86.5,255.0 V316.0 Z" fill="#257de0"><title>Greedy, tier SGreedy: 27</title></path>
+<line x1="76.5" x2="76.5" y1="240.6" y2="261.5" stroke="#191919" stroke-width="1"/>
+<text x="76.5" y="236.6" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">27</text>
+<path d="M88.5,316.0 V279.1 Q88.5,275.1 92.5,275.1 H104.5 Q108.5,275.1 108.5,279.1 V316.0 Z" fill="#f47230"><title>Replanning A*, tier SGreedy: 17</title></path>
+<line x1="98.5" x2="98.5" y1="266.3" y2="283.9" stroke="#191919" stroke-width="1"/>
+<text x="98.5" y="262.3" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">17</text>
+<path d="M110.5,316.0 V242.7 Q110.5,238.7 114.5,238.7 H126.5 Q130.5,238.7 130.5,242.7 V316.0 Z" fill="#00b894"><title>Expectimax, player model none, tier SGreedy: 32</title></path>
+<line x1="120.5" x2="120.5" y1="227.7" y2="249.6" stroke="#191919" stroke-width="1"/>
+<text x="120.5" y="223.7" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">32</text>
+<path d="M132.5,316.0 V236.2 Q132.5,232.2 136.5,232.2 H148.5 Q152.5,232.2 152.5,236.2 V316.0 Z" fill="#f2a600"><title>Expectimax, player model greedy, tier SGreedy: 35</title></path>
+<line x1="142.5" x2="142.5" y1="221.0" y2="243.4" stroke="#191919" stroke-width="1"/>
+<text x="142.5" y="217.0" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">35</text>
+<path d="M154.5,316.0 V237.2 Q154.5,233.2 158.5,233.2 H170.5 Q174.5,233.2 174.5,237.2 V316.0 Z" fill="#ee7fac"><title>Expectimax, player model worst, tier SGreedy: 35</title></path>
+<line x1="164.5" x2="164.5" y1="222.0" y2="244.4" stroke="#191919" stroke-width="1"/>
+<text x="164.5" y="218.0" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">35</text>
+<text x="120.5" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Small, vs greedy player</text>
+<path d="M211.5,316.0 V187.9 Q211.5,183.9 215.5,183.9 H227.5 Q231.5,183.9 231.5,187.9 V316.0 Z" fill="#257de0"><title>Greedy, tier SReplanning A*: 56</title></path>
+<line x1="221.5" x2="221.5" y1="172.2" y2="195.6" stroke="#191919" stroke-width="1"/>
+<text x="221.5" y="168.2" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">56</text>
+<path d="M233.5,316.0 V211.7 Q233.5,207.7 237.5,207.7 H249.5 Q253.5,207.7 253.5,211.7 V316.0 Z" fill="#f47230"><title>Replanning A*, tier SReplanning A*: 46</title></path>
+<line x1="243.5" x2="243.5" y1="196.0" y2="219.4" stroke="#191919" stroke-width="1"/>
+<text x="243.5" y="192.0" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">46</text>
+<path d="M255.5,316.0 V159.3 Q255.5,155.3 259.5,155.3 H271.5 Q275.5,155.3 275.5,159.3 V316.0 Z" fill="#00b894"><title>Expectimax, player model none, tier SReplanning A*: 68</title></path>
+<line x1="265.5" x2="265.5" y1="144.4" y2="166.3" stroke="#191919" stroke-width="1"/>
+<text x="265.5" y="140.4" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">68</text>
+<path d="M277.5,316.0 V177.7 Q277.5,173.7 281.5,173.7 H293.5 Q297.5,173.7 297.5,177.7 V316.0 Z" fill="#f2a600"><title>Expectimax, player model greedy, tier SReplanning A*: 60</title></path>
+<line x1="287.5" x2="287.5" y1="162.3" y2="185.1" stroke="#191919" stroke-width="1"/>
+<text x="287.5" y="158.3" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">60</text>
+<path d="M299.5,316.0 V177.2 Q299.5,173.2 303.5,173.2 H315.5 Q319.5,173.2 319.5,177.2 V316.0 Z" fill="#ee7fac"><title>Expectimax, player model worst, tier SReplanning A*: 60</title></path>
+<line x1="309.5" x2="309.5" y1="161.8" y2="184.6" stroke="#191919" stroke-width="1"/>
+<text x="309.5" y="157.8" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">60</text>
+<text x="265.5" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Small, vs A* player</text>
+<path d="M356.5,316.0 V274.3 Q356.5,270.3 360.5,270.3 H372.5 Q376.5,270.3 376.5,274.3 V316.0 Z" fill="#257de0"><title>Greedy, tier MGreedy: 19</title></path>
+<line x1="366.5" x2="366.5" y1="261.0" y2="279.6" stroke="#191919" stroke-width="1"/>
+<text x="366.5" y="257.0" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">19</text>
+<path d="M378.5,316.0 V278.4 Q378.5,274.4 382.5,274.4 H394.5 Q398.5,274.4 398.5,278.4 V316.0 Z" fill="#f47230"><title>Replanning A*, tier MGreedy: 18</title></path>
+<line x1="388.5" x2="388.5" y1="265.5" y2="283.2" stroke="#191919" stroke-width="1"/>
+<text x="388.5" y="261.5" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">18</text>
+<path d="M400.5,316.0 V260.0 Q400.5,256.0 404.5,256.0 H416.5 Q420.5,256.0 420.5,260.0 V316.0 Z" fill="#00b894"><title>Expectimax, player model none, tier MGreedy: 25</title></path>
+<line x1="410.5" x2="410.5" y1="245.8" y2="266.3" stroke="#191919" stroke-width="1"/>
+<text x="410.5" y="241.8" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">25</text>
+<path d="M422.5,316.0 V255.0 Q422.5,251.0 426.5,251.0 H438.5 Q442.5,251.0 442.5,255.0 V316.0 Z" fill="#f2a600"><title>Expectimax, player model greedy, tier MGreedy: 27</title></path>
+<line x1="432.5" x2="432.5" y1="240.6" y2="261.5" stroke="#191919" stroke-width="1"/>
+<text x="432.5" y="236.6" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">27</text>
+<path d="M444.5,316.0 V254.5 Q444.5,250.5 448.5,250.5 H460.5 Q464.5,250.5 464.5,254.5 V316.0 Z" fill="#ee7fac"><title>Expectimax, player model worst, tier MGreedy: 28</title></path>
+<line x1="454.5" x2="454.5" y1="240.1" y2="261.0" stroke="#191919" stroke-width="1"/>
+<text x="454.5" y="236.1" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">28</text>
+<text x="410.5" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Medium, vs greedy player</text>
+<path d="M501.5,316.0 V221.9 Q501.5,217.9 505.5,217.9 H517.5 Q521.5,217.9 521.5,221.9 V316.0 Z" fill="#257de0"><title>Greedy, tier MReplanning A*: 41</title></path>
+<line x1="511.5" x2="511.5" y1="206.5" y2="229.4" stroke="#191919" stroke-width="1"/>
+<text x="511.5" y="202.5" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">41</text>
+<path d="M523.5,316.0 V221.2 Q523.5,217.2 527.5,217.2 H539.5 Q543.5,217.2 543.5,221.2 V316.0 Z" fill="#f47230"><title>Replanning A*, tier MReplanning A*: 42</title></path>
+<line x1="533.5" x2="533.5" y1="205.8" y2="228.7" stroke="#191919" stroke-width="1"/>
+<text x="533.5" y="201.8" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">42</text>
+<path d="M545.5,316.0 V199.8 Q545.5,195.8 549.5,195.8 H561.5 Q565.5,195.8 565.5,199.8 V316.0 Z" fill="#00b894"><title>Expectimax, player model none, tier MReplanning A*: 50</title></path>
+<line x1="555.5" x2="555.5" y1="184.1" y2="207.5" stroke="#191919" stroke-width="1"/>
+<text x="555.5" y="180.1" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">50</text>
+<path d="M567.5,316.0 V208.6 Q567.5,204.6 571.5,204.6 H583.5 Q587.5,204.6 587.5,208.6 V316.0 Z" fill="#f2a600"><title>Expectimax, player model greedy, tier MReplanning A*: 47</title></path>
+<line x1="577.5" x2="577.5" y1="193.0" y2="216.3" stroke="#191919" stroke-width="1"/>
+<text x="577.5" y="189.0" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">47</text>
+<path d="M589.5,316.0 V208.1 Q589.5,204.1 593.5,204.1 H605.5 Q609.5,204.1 609.5,208.1 V316.0 Z" fill="#ee7fac"><title>Expectimax, player model worst, tier MReplanning A*: 47</title></path>
+<line x1="599.5" x2="599.5" y1="192.5" y2="215.8" stroke="#191919" stroke-width="1"/>
+<text x="599.5" y="188.5" font-size="10" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">47</text>
+<text x="555.5" y="334" font-size="11.5" fill="#191919" text-anchor="middle">Medium, vs A* player</text>
+<line x1="48" x2="628" y1="316" y2="316" stroke="#999999" stroke-width="1"/>
+</svg>
