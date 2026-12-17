@@ -127,8 +127,8 @@ def fig_adv():
     gs = [('SGreedy', 'Small, vs greedy player'), ('SReplanning A*', 'Small, vs A* player'),
           ('MGreedy', 'Medium, vs greedy player'), ('MReplanning A*', 'Medium, vs A* player')]
     o = frame(W, H, L, R, 'Rival win rate in the race against a player, by rival and setting',
-              'Visits succeed with probability 0.6; 400 games per bar; first move alternates; whiskers = 95% CI', AT,
-              'EM = Expectimax over one round, with the player modelled as absent, greedy, or worst case. Data: out_adv.txt.')
+              'Visits succeed with probability 0.6, 400 games per bar, first move alternates, whiskers show the 95% CI', AT,
+              'EM is Expectimax over one round, with the player modelled as absent, as greedy, or in the worst case.')
     grid(o, W, L, R, [(v, f'{v}%') for v in range(0, 101, 25)], y)
     bars(o, W, H, L, R, T, B, AT, D, y, lambda v: f'{v:.0f}', err=True, bw=20, gap=2, groups=gs)
     return o + ['</svg>']
